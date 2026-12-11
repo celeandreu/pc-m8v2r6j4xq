@@ -245,17 +245,17 @@
   }
   function bonuslar() {
     var h = "<h1>特典 & プレゼント</h1><p class=\"alt\">すべてプレミアムに含まれています。PDFはスマホにダウンロードして、オフラインでも使えます。</p><h2>はじめに</h2>";
-    h += '<a class="bonus" href="pdf/' + PD.basla + '" target="_blank"><span class="no">▶</span><div><b>まずはここから</b><small>2ページのクイックスタートガイド</small></div></a>';
-    h += '<a class="bonus" href="pdf/' + PD.dizin + '" target="_blank"><span class="no">≡</span><div><b>全目次</b><small>1200枚すべてのカードをカテゴリー別に</small></div></a>';
+    h += '<a class="bonus" href="pdf/' + PD.basla + '" download><span class="no">▶</span><div><b>まずはここから</b><small>2ページのクイックスタートガイド</small></div></a>';
+    h += '<a class="bonus" href="pdf/' + PD.dizin + '" download><span class="no">≡</span><div><b>全目次</b><small>1200枚すべてのカードをカテゴリー別に</small></div></a>';
     h += "<h2>限定特典8つ</h2>" + PD.bonuslar.filter(function (b) { return b.tur === "Bonus"; }).map(bonusHTML).join("");
     h += "<h2>プレゼント3つ</h2>" + PD.bonuslar.filter(function (b) { return b.tur === "Ajandek"; }).map(bonusHTML).join("");
-    h += "<h2>カテゴリー別PDF（15）</h2>" + PD.kats.map(function (k, i) { return '<a class="bonus" href="pdf/' + k.pdf + '" target="_blank"><span class="no">' + (i + 1) + "</span><div><b>" + esc(k.ad) + "</b><small>" + pk(BYKAT[k.slug].length) + " · PDF</small></div></a>"; }).join("");
+    h += "<h2>カテゴリー別PDF（15）</h2>" + PD.kats.map(function (k, i) { return '<a class="bonus" href="pdf/' + k.pdf + '" download><span class="no">' + (i + 1) + "</span><div><b>" + esc(k.ad) + "</b><small>" + pk(BYKAT[k.slug].length) + " · PDF</small></div></a>"; }).join("");
     $app.innerHTML = h;
   }
   function bonusHTML(b) {
     var href = b.ic ? "#/" + b.ic : (b.dosya ? "pdf/" + b.dosya : "#");
-    return '<a class="bonus" href="' + href + '"' + (b.ic ? "" : ' target="_blank"') + '><span class="no">' + esc(b.no) + "</span><div><b>" + esc(b.ad) + "</b><small>" + esc(b.alt) + "</small></div></a>" +
-      (b.ekler || []).map(function (e) { return '<a class="bonus" style="margin-left:24px" href="pdf/' + e.dosya + '" target="_blank"><span class="no" style="background:var(--bg3);color:var(--cu2)">↳</span><div><b>' + esc(e.ad) + "</b><small>" + esc(e.alt || "") + "</small></div></a>"; }).join("");
+    return '<a class="bonus" href="' + href + '"' + (b.ic ? "" : ' download') + '><span class="no">' + esc(b.no) + "</span><div><b>" + esc(b.ad) + "</b><small>" + esc(b.alt) + "</small></div></a>" +
+      (b.ekler || []).map(function (e) { return '<a class="bonus" style="margin-left:24px" href="pdf/' + e.dosya + '" download><span class="no" style="background:var(--bg3);color:var(--cu2)">↳</span><div><b>' + esc(e.ad) + "</b><small>" + esc(e.alt || "") + "</small></div></a>"; }).join("");
   }
 
   // ---------- offline ----------
