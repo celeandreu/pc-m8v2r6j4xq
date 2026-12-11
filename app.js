@@ -70,7 +70,12 @@
   }
   function listeBagla(render) {
     var q = document.getElementById("q");
-    if (q) q.addEventListener("input", function () { F.q = q.value; F.n = 40; var p = q.selectionStart; render(); var q2 = document.getElementById("q"); q2.focus(); try { q2.setSelectionRange(p, p); } catch (e) {} });
+    if (q) {
+      var cmp = false;
+      q.addEventListener("compositionstart", function () { cmp = true; });
+      q.addEventListener("compositionend", function () { cmp = false; F.q = q.value; F.n = 40; render(); var qe = document.getElementById("q"); if (qe) { qe.focus(); var L = qe.value.length; try { qe.setSelectionRange(L, L); } catch (e) {} } });
+      q.addEventListener("input", function (e) { F.q = q.value; if (cmp || (e && e.isComposing)) return; F.n = 40; var p = q.selectionStart; render(); var q2 = document.getElementById("q"); if (q2) { q2.focus(); try { q2.setSelectionRange(p, p); } catch (e2) {} } });
+    }
     $app.querySelectorAll("[data-f]").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = b.dataset.f, v = b.dataset.v, a = F.sel[k] = F.sel[k] || [], i = a.indexOf(v);
